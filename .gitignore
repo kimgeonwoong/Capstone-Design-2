@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+*.log
+__pycache__/
+*.pyc
+*.bak*
+.venv/
+pgdata/
+trash-map-web/server/data/
+build/
+install/
+log/
+*.pt
+*.engine
+*.onnx

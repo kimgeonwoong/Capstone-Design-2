@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dbist_base</name><version>0.1.0</version>
+  <description>Bridge between the ioelec car driver (CarCmd/CarSys) and standard /cmd_vel, /odom, TF</description>
+  <maintainer email="dbist@example.com">DBIST</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend><depend>geometry_msgs</depend><depend>nav_msgs</depend>
+  <depend>tf2_ros</depend><depend>cardrv0402_ros2</depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

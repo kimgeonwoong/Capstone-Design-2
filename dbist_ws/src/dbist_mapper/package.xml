@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>dbist_mapper</name><version>0.1.0</version>
+  <description>탐지 박스를 지도 좌표로 변환해 지도 서버로 보내는 노드</description>
+  <maintainer email="dbist@example.com">DBIST</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_python</buildtool_depend>
+  <depend>rclpy</depend><depend>dbist_msgs</depend><depend>tf2_ros</depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <export><build_type>ament_python</build_type></export>
+</package>

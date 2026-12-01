@@ -1,0 +1,29 @@
+trash_mapper:
+  ros__parameters:
+    server_url: "http://localhost:8080"   # 지도 서버 주소. 다른 PC면 Tailscale 주소(예: http://100.93.153.55:8080)
+    robot_id: "robot-01"
+    model_ver: "yolo11s-s2"
+    run_id: 0                    # 0 = 시작할 때 새 순찰을 만들고 끝나면 '완료'로 기록
+    map_frame: "map"
+    base_frame: "base_link"
+    conf_thr: 0.25               # 가칭
+    d_max: 2.5                   # 보정에 쓴 최대 거리(2.5 m). 그보다 먼 위치는 검증하지 않았음
+    bottom_margin_px: 4
+    save_snapshots: true         # 새 지점의 탐지 사진(박스 그린 프레임)을 서버에 올린다
+    snapshot_quality: 80
+    image_width: 640
+    image_height: 480
+    # --- 카메라 보정값: 보정하면 hfov_deg 대신 아래를 채운다 (fx > 0 이면 사용) ---
+    hfov_deg: 34.0               # 2026-11-17 보정(0.6~2.5 m 5점, 교차검증 평균 오차 약 9 cm)
+    fx: 0.0
+    fy: 0.0
+    cx: 0.0
+    cy: 0.0
+    dist: [0.0, 0.0, 0.0, 0.0, 0.0]
+    # --- 카메라 장착 위치(base_link = 바퀴축 중심 바닥 기준, m) — 줄자로 측정해 넣는다 ---
+    cam_x: 0.20                  # 줄자 측정(Jetson 설정과 동일): 바퀴축에서 렌즈까지 앞쪽
+    cam_y: 0.0                   # [측정 필요] 왼쪽(+)/오른쪽(-)
+    cam_z: 0.23                  # 줄자 측정 2026-11-17 (바닥~렌즈 중심)
+    cam_pitch_deg: 15.75         # 2026-11-17 보정값(아래로). 카메라를 건드리면 다시 보정할 것
+    cam_yaw_deg: 0.0
+    cam_roll_deg: 0.0

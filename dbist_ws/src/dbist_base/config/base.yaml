@@ -1,0 +1,24 @@
+base_bridge:
+  ros__parameters:
+    drive_mode: 1            # 1 = per-wheel MOTOR rpm (verified working), 0 = FR/TURN
+    wheel_base: 0.205
+    wheel_radius: 0.065
+    gear_ratio: 100.0        # MEASURED on floor: ticks said 1.35 m, tape said 0.66 m -> ~2x the vendor 50
+    ticks_per_motor_rev: 52.0
+    rpm_scale: 1.0           # fine tune after the next floor test
+    trim_left: 1.0           # motors are balanced (tick ratio == command ratio)
+    trim_right: 1.0
+    sign_left: 1             # -1 if positive rpm drives this wheel backwards
+    sign_right: 1
+    max_motor_rpm: 4500.0    # ~0.3 m/s at gear 100
+    enc_sign_left: 1         # -1 if odom x decreases when driving forward
+    enc_sign_right: 1
+    cmd_timeout: 0.5
+    publish_tf: true
+    # mode 0 only (unused by default)
+    fr_per_mps: 100.0
+    turn_per_radps: 20.0
+    sign_fr: 1
+    sign_turn: 1
+    max_fr: 40.0
+    max_turn: 40.0

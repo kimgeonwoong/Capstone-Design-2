@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_a1346673660e381e585bf8b5a2470bc3 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+    <div style="position:fixed;bottom:30px;left:30px;z-index:1000;
+                background:white;padding:12px;border-radius:8px;
+                box-shadow:2px 2px 8px rgba(0,0,0,0.3);font-size:13px;">
+        <b>CleanAI 수거 경로</b><br>
+        <span style="color:#1565C0">━━</span> OR-Tools VRP (1168m)<br>
+        <span style="color:#C62828">╌╌</span> Nearest Neighbor (1304m)<br>
+        <hr style="margin:4px 0">
+        🟢 페트병 &nbsp; 🔵 캔 &nbsp; 🟠 종이<br>
+        🩷 비닐 &nbsp; ⚫ 일반 &nbsp; 🔴 담배꽁초<br>
+        🏁 출발/복귀 지점
+    </div>
+    
+            <div class="folium-map" id="map_a1346673660e381e585bf8b5a2470bc3" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_a1346673660e381e585bf8b5a2470bc3 = L.map(
+                "map_a1346673660e381e585bf8b5a2470bc3",
+                {
+                    center: [37.566494444444444, 126.97838888888889],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 16,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7a8559edb37b90df18ab82d0f30b0885 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7a8559edb37b90df18ab82d0f30b0885.addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var marker_588797843b139513ae3e488ffad6bc09 = L.marker(
+                [37.56665, 126.978],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var icon_9b2bcd2edd2b9db84da27542960c65ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "home",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6eb92b6b3d9ccbc61adc8a1a56c60e27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58e90e2eb9c33ae4712d0c0689c6b134 = $(`<div id="html_58e90e2eb9c33ae4712d0c0689c6b134" style="width: 100.0%; height: 100.0%;">🏁 출발지 / 복귀지점</div>`)[0];
+                popup_6eb92b6b3d9ccbc61adc8a1a56c60e27.setContent(html_58e90e2eb9c33ae4712d0c0689c6b134);
+            
+        
+
+        marker_588797843b139513ae3e488ffad6bc09.bindPopup(popup_6eb92b6b3d9ccbc61adc8a1a56c60e27)
+        ;
+
+        
+    
+    
+                marker_588797843b139513ae3e488ffad6bc09.setIcon(icon_9b2bcd2edd2b9db84da27542960c65ec);
+            
+    
+            var circle_marker_864fb0dfe03fc888a236ca2c343f3548 = L.circleMarker(
+                [37.5663, 126.977],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_4a578eba19bcac6fc848b0e7b23e052a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_3420e1321c0292a467eb14d4d52db9c7 = $(`<div id="html_3420e1321c0292a467eb14d4d52db9c7" style="width: 100.0%; height: 100.0%;"><b>1번째 수거</b><br>종류: 페트병<br>신뢰도: 79%<br>ID: #7</div>`)[0];
+                popup_4a578eba19bcac6fc848b0e7b23e052a.setContent(html_3420e1321c0292a467eb14d4d52db9c7);
+            
+        
+
+        circle_marker_864fb0dfe03fc888a236ca2c343f3548.bindPopup(popup_4a578eba19bcac6fc848b0e7b23e052a)
+        ;
+
+        
+    
+    
+            circle_marker_864fb0dfe03fc888a236ca2c343f3548.bindTooltip(
+                `<div>
+                     1. 페트병
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_6cfb43e4fabb8415e9b820d82a95b3ab = L.marker(
+                [37.5663, 126.977],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_8ad13d1e9a90ad1bf91dcb55897a00c0 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:green;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e1\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_6cfb43e4fabb8415e9b820d82a95b3ab.setIcon(div_icon_8ad13d1e9a90ad1bf91dcb55897a00c0);
+            
+    
+            var circle_marker_3959696eac84d460f255d52a8c8469e5 = L.circleMarker(
+                [37.5658, 126.9778],
+                {"bubblingMouseEvents": true, "color": "orange", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "orange", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_c73e94b62dadd452f32e3aa54198def6 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_65b844bf5d07e7bb00d71c08bd6ba63d = $(`<div id="html_65b844bf5d07e7bb00d71c08bd6ba63d" style="width: 100.0%; height: 100.0%;"><b>2번째 수거</b><br>종류: 종이<br>신뢰도: 75%<br>ID: #3</div>`)[0];
+                popup_c73e94b62dadd452f32e3aa54198def6.setContent(html_65b844bf5d07e7bb00d71c08bd6ba63d);
+            
+        
+
+        circle_marker_3959696eac84d460f255d52a8c8469e5.bindPopup(popup_c73e94b62dadd452f32e3aa54198def6)
+        ;
+
+        
+    
+    
+            circle_marker_3959696eac84d460f255d52a8c8469e5.bindTooltip(
+                `<div>
+                     2. 종이
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_45a2bf064cbc3ec73e4c7aa6e76d3f99 = L.marker(
+                [37.5658, 126.9778],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_e7c7d24aedfc0fc310d0adc66bd5643e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:orange;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e2\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_45a2bf064cbc3ec73e4c7aa6e76d3f99.setIcon(div_icon_e7c7d24aedfc0fc310d0adc66bd5643e);
+            
+    
+            var circle_marker_5a003204dbd848a55797d094dce6703a = L.circleMarker(
+                [37.5649, 126.9786],
+                {"bubblingMouseEvents": true, "color": "darkred", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "darkred", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_d6667d85e07204dcd8e5962873968d0a = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_3be9c2dd603ca3d56a99eae14fe2184d = $(`<div id="html_3be9c2dd603ca3d56a99eae14fe2184d" style="width: 100.0%; height: 100.0%;"><b>3번째 수거</b><br>종류: 담배꽁초<br>신뢰도: 91%<br>ID: #5</div>`)[0];
+                popup_d6667d85e07204dcd8e5962873968d0a.setContent(html_3be9c2dd603ca3d56a99eae14fe2184d);
+            
+        
+
+        circle_marker_5a003204dbd848a55797d094dce6703a.bindPopup(popup_d6667d85e07204dcd8e5962873968d0a)
+        ;
+
+        
+    
+    
+            circle_marker_5a003204dbd848a55797d094dce6703a.bindTooltip(
+                `<div>
+                     3. 담배꽁초
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_564abe2da33dc404443c161ea203bcd9 = L.marker(
+                [37.5649, 126.9786],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_7cebe3becd3202f0185831e39176fc7d = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:darkred;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e3\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_564abe2da33dc404443c161ea203bcd9.setIcon(div_icon_7cebe3becd3202f0185831e39176fc7d);
+            
+    
+            var circle_marker_f2fcac1b5cf4c76381cf7a478cccf5b4 = L.circleMarker(
+                [37.5654, 126.9799],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_08488ef7e1effd3b94677780e0fae4cc = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_190f6e489321d43bace686d2a9da27a9 = $(`<div id="html_190f6e489321d43bace686d2a9da27a9" style="width: 100.0%; height: 100.0%;"><b>4번째 수거</b><br>종류: 캔<br>신뢰도: 85%<br>ID: #8</div>`)[0];
+                popup_08488ef7e1effd3b94677780e0fae4cc.setContent(html_190f6e489321d43bace686d2a9da27a9);
+            
+        
+
+        circle_marker_f2fcac1b5cf4c76381cf7a478cccf5b4.bindPopup(popup_08488ef7e1effd3b94677780e0fae4cc)
+        ;
+
+        
+    
+    
+            circle_marker_f2fcac1b5cf4c76381cf7a478cccf5b4.bindTooltip(
+                `<div>
+                     4. 캔
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_a0abd7837c15648174666e07dd96c8b9 = L.marker(
+                [37.5654, 126.9799],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_92165c884a88fd606b89145da1a37c75 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:blue;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e4\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_a0abd7837c15648174666e07dd96c8b9.setIcon(div_icon_92165c884a88fd606b89145da1a37c75);
+            
+    
+            var circle_marker_4dff3366ceec6cde7d78aac49542fe19 = L.circleMarker(
+                [37.5665, 126.9792],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "blue", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_a0b7724d08b2a6e2dda5c3141f707980 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_fdd8f2138ce847002f36af532510ae2d = $(`<div id="html_fdd8f2138ce847002f36af532510ae2d" style="width: 100.0%; height: 100.0%;"><b>5번째 수거</b><br>종류: 캔<br>신뢰도: 87%<br>ID: #2</div>`)[0];
+                popup_a0b7724d08b2a6e2dda5c3141f707980.setContent(html_fdd8f2138ce847002f36af532510ae2d);
+            
+        
+
+        circle_marker_4dff3366ceec6cde7d78aac49542fe19.bindPopup(popup_a0b7724d08b2a6e2dda5c3141f707980)
+        ;
+
+        
+    
+    
+            circle_marker_4dff3366ceec6cde7d78aac49542fe19.bindTooltip(
+                `<div>
+                     5. 캔
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_ed14a9af9d396b72115791939a5e19d0 = L.marker(
+                [37.5665, 126.9792],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_b9453613086f59d66dbe1f897158a777 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:blue;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e5\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_ed14a9af9d396b72115791939a5e19d0.setIcon(div_icon_b9453613086f59d66dbe1f897158a777);
+            
+    
+            var circle_marker_8d0dadb929da98d920b12b0bb7a7b803 = L.circleMarker(
+                [37.5676, 126.9796],
+                {"bubblingMouseEvents": true, "color": "gray", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "gray", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_6c0909ad6fd2faa58fe51143e5b4f2dc = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_a7169b249c1539960e53bf25d8f1e482 = $(`<div id="html_a7169b249c1539960e53bf25d8f1e482" style="width: 100.0%; height: 100.0%;"><b>6번째 수거</b><br>종류: 일반쓰레기<br>신뢰도: 68%<br>ID: #6</div>`)[0];
+                popup_6c0909ad6fd2faa58fe51143e5b4f2dc.setContent(html_a7169b249c1539960e53bf25d8f1e482);
+            
+        
+
+        circle_marker_8d0dadb929da98d920b12b0bb7a7b803.bindPopup(popup_6c0909ad6fd2faa58fe51143e5b4f2dc)
+        ;
+
+        
+    
+    
+            circle_marker_8d0dadb929da98d920b12b0bb7a7b803.bindTooltip(
+                `<div>
+                     6. 일반쓰레기
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9799d4561345a1ccfe972ddcb174a587 = L.marker(
+                [37.5676, 126.9796],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_72a0580116e00c1e2407bde77e4c235e = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:gray;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e6\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_9799d4561345a1ccfe972ddcb174a587.setIcon(div_icon_72a0580116e00c1e2407bde77e4c235e);
+            
+    
+            var circle_marker_a984a6d867e9d9c797a5922f3f22c1f1 = L.circleMarker(
+                [37.5672, 126.9785],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_d7c67518e96bfccbd12d613a5c5d9281 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_1ab3214745a2ce4924d1e780826e9b93 = $(`<div id="html_1ab3214745a2ce4924d1e780826e9b93" style="width: 100.0%; height: 100.0%;"><b>7번째 수거</b><br>종류: 페트병<br>신뢰도: 92%<br>ID: #1</div>`)[0];
+                popup_d7c67518e96bfccbd12d613a5c5d9281.setContent(html_1ab3214745a2ce4924d1e780826e9b93);
+            
+        
+
+        circle_marker_a984a6d867e9d9c797a5922f3f22c1f1.bindPopup(popup_d7c67518e96bfccbd12d613a5c5d9281)
+        ;
+
+        
+    
+    
+            circle_marker_a984a6d867e9d9c797a5922f3f22c1f1.bindTooltip(
+                `<div>
+                     7. 페트병
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_49df1d05ada51ef16a6623f56a381c1a = L.marker(
+                [37.5672, 126.9785],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_65a12d453ae843fe42d67df076806915 = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:green;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e7\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_49df1d05ada51ef16a6623f56a381c1a.setIcon(div_icon_65a12d453ae843fe42d67df076806915);
+            
+    
+            var circle_marker_07795cca72a4de7e74d1a1534e32be8a = L.circleMarker(
+                [37.5681, 126.9769],
+                {"bubblingMouseEvents": true, "color": "pink", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "pink", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+        var popup_5747ae39f57715c1a07ad4c603bd80d9 = L.popup({
+  "maxWidth": 200,
+});
+
+        
+            
+                var html_caa04a9ff95973b742ec865c3c70453f = $(`<div id="html_caa04a9ff95973b742ec865c3c70453f" style="width: 100.0%; height: 100.0%;"><b>8번째 수거</b><br>종류: 비닐<br>신뢰도: 83%<br>ID: #4</div>`)[0];
+                popup_5747ae39f57715c1a07ad4c603bd80d9.setContent(html_caa04a9ff95973b742ec865c3c70453f);
+            
+        
+
+        circle_marker_07795cca72a4de7e74d1a1534e32be8a.bindPopup(popup_5747ae39f57715c1a07ad4c603bd80d9)
+        ;
+
+        
+    
+    
+            circle_marker_07795cca72a4de7e74d1a1534e32be8a.bindTooltip(
+                `<div>
+                     8. 비닐
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b68e503d150c79848abb525040ce66fc = L.marker(
+                [37.5681, 126.9769],
+                {
+}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            var div_icon_bd1f0e4792c0439982765d0bdeb05eac = L.divIcon({
+  "html": "\u003cdiv style=\"font-size:11px;font-weight:bold;color:white;background:pink;border-radius:50%;width:20px;height:20px;text-align:center;line-height:20px;\"\u003e8\u003c/div\u003e",
+  "iconSize": [20, 20],
+  "iconAnchor": [10, 10],
+  "className": "empty",
+});
+        
+    
+                marker_b68e503d150c79848abb525040ce66fc.setIcon(div_icon_bd1f0e4792c0439982765d0bdeb05eac);
+            
+    
+            var poly_line_3e9bd76307967885e90fd09df69c7968 = L.polyline(
+                [[37.56665, 126.978], [37.5663, 126.977], [37.5658, 126.9778], [37.5649, 126.9786], [37.5654, 126.9799], [37.5665, 126.9792], [37.5676, 126.9796], [37.5672, 126.9785], [37.5681, 126.9769], [37.56665, 126.978]],
+                {"bubblingMouseEvents": true, "color": "#1565C0", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#1565C0", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.85, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            poly_line_3e9bd76307967885e90fd09df69c7968.bindTooltip(
+                `<div>
+                     OR-Tools VRP: 1168m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var poly_line_f1cd4f53b5b57b8c2d752017173dea9e = L.polyline(
+                [[37.56665, 126.978], [37.5672, 126.9785], [37.5665, 126.9792], [37.5676, 126.9796], [37.5681, 126.9769], [37.5663, 126.977], [37.5658, 126.9778], [37.5649, 126.9786], [37.5654, 126.9799], [37.56665, 126.978]],
+                {"bubblingMouseEvents": true, "color": "#C62828", "dashArray": "8 4", "dashOffset": null, "fill": false, "fillColor": "#C62828", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.5, "smoothFactor": 1.0, "stroke": true, "weight": 3}
+            ).addTo(map_a1346673660e381e585bf8b5a2470bc3);
+        
+    
+            poly_line_f1cd4f53b5b57b8c2d752017173dea9e.bindTooltip(
+                `<div>
+                     Nearest Neighbor: 1304m
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+</script>
+</html>

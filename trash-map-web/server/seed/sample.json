@@ -1,0 +1,27 @@
+{
+  "_note": "화면 구성을 보이기 위한 샘플 데이터입니다. 필드 이름은 DB 설계(테이블 정의서)를 따르고, 좌표는 SLAM 지도 좌표(m)이며 실제 측정값이 아닙니다. *_ago_min은 몇 분 전인지 나타내는 샘플용 값입니다.",
+  "waypoints": [
+    {"id": 1, "map_ver": "map-v1", "seq": 1, "x": 0,   "y": 0},
+    {"id": 2, "map_ver": "map-v1", "seq": 2, "x": 80,  "y": 0},
+    {"id": 3, "map_ver": "map-v1", "seq": 3, "x": 160, "y": 0},
+    {"id": 4, "map_ver": "map-v1", "seq": 4, "x": 160, "y": 70},
+    {"id": 5, "map_ver": "map-v1", "seq": 5, "x": 160, "y": 140},
+    {"id": 6, "map_ver": "map-v1", "seq": 6, "x": 80,  "y": 140},
+    {"id": 7, "map_ver": "map-v1", "seq": 7, "x": 0,   "y": 140},
+    {"id": 8, "map_ver": "map-v1", "seq": 8, "x": 0,   "y": 70}
+  ],
+  "runs": [
+    {"id": 12, "robot_id": "robot-01", "map_ver": "map-v1", "model_ver": "yolo-v1", "started_ago_min": 95,   "ended_ago_min": null, "status": "진행 중", "reached_wp": 7, "unlocalized_cnt": 3},
+    {"id": 11, "robot_id": "robot-01", "map_ver": "map-v1", "model_ver": "yolo-v1", "started_ago_min": 1500, "ended_ago_min": 1440, "status": "완료",   "reached_wp": 8, "unlocalized_cnt": 1}
+  ],
+  "points": [
+    {"id": 12, "run_id": 11, "x": 22,  "y": 6,   "image_path": null, "conf": 0.91, "first_seen_ago_min": 1490, "last_seen_ago_min": 20,   "hit_count": 5, "status": "미수거"},
+    {"id": 7,  "run_id": 12, "x": 98,  "y": -7,  "image_path": null, "conf": 0.84, "first_seen_ago_min": 80,   "last_seen_ago_min": 70,   "hit_count": 2, "status": "미수거"},
+    {"id": 3,  "run_id": 12, "x": 172, "y": 28,  "image_path": null, "conf": 0.77, "first_seen_ago_min": 60,   "last_seen_ago_min": 60,   "hit_count": 1, "status": "미수거"},
+    {"id": 5,  "run_id": 11, "x": 150, "y": 128, "image_path": null, "conf": 0.88, "first_seen_ago_min": 1480, "last_seen_ago_min": 42,   "hit_count": 3, "status": "미수거"},
+    {"id": 2,  "run_id": 11, "x": 64,  "y": 150, "image_path": null, "conf": 0.69, "first_seen_ago_min": 1470, "last_seen_ago_min": 1470, "hit_count": 1, "status": "수거"},
+    {"id": 9,  "run_id": 12, "x": -9,  "y": 108, "image_path": null, "conf": 0.8,  "first_seen_ago_min": 30,   "last_seen_ago_min": 30,   "hit_count": 1, "status": "미수거"},
+    {"id": 10, "run_id": 11, "x": 40,  "y": 70,  "image_path": null, "conf": 0.73, "first_seen_ago_min": 1460, "last_seen_ago_min": 1460, "hit_count": 2, "status": "미수거"},
+    {"id": 14, "run_id": 12, "x": 120, "y": 62,  "image_path": null, "conf": 0.82, "first_seen_ago_min": 15,   "last_seen_ago_min": 15,   "hit_count": 1, "status": "미수거"}
+  ]
+}
