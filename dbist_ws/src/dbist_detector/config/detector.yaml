@@ -1,8 +1,8 @@
 trash_detector:
   ros__parameters:
-    model_path: "/home/<user>/models/yolo11s-s1/best.pt"   # .onnx / .engine 도 가능
-    conf_thr: 0.25
-    imgsz: 640
+    model_path: "/home/meta1/models/yolo11s-s2/best.pt"
+    conf_thr: 0.6
+    imgsz: 960
     device: ""
     max_fps: 5.0
     image_topic: "/image_raw"
